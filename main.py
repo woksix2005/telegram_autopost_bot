@@ -15,6 +15,7 @@ from database import init_db
 from handlers import router
 from scheduler_service import scheduler, start_scheduler
 
+
 TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
 
@@ -78,30 +79,36 @@ async def main() -> None:
                 scheduler.shutdown(wait=False)
 
 
-
-
 @bot.message_handler(commands=["start", "help"])
 def send_welcome(message):
     bot.reply_to(message, "Howdy, how are you doing?")
+
+
 @bot.message_handler(func=lambda message: True)
-    def echo_all(message):
+def echo_all(message):
     bot.reply_to(message, message.text)
 
+
 app = Flask(__name__)
+
+
 @app.route("/")
 def health():
     return "Bot ishlayapti", 200
+
+
 def run_bot():
     bot.remove_webhook()
-    while True: # xato bo'lsa qayta urinadi
+    while True:  # xato bo'lsa qayta urinadi
         try:
             bot.infinity_polling(timeout=30, long_polling_timeout=30)
         except Exception as e:
             print("Polling xatosi:", e, flush=True)
 
+
 time.sleep(5)
 
 
 if __name__ == "__main__":
-threading.Thread(target=run_bot, daemon=True).start()
-app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+    threading.Thread(target=run_bot, daemon=True).start()
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
