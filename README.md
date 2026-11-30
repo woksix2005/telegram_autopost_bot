@@ -11,7 +11,7 @@ Ushbu bot Telegram kanalingiz uchun 2 ta asosiy vazifani bajaradi:
 ### 1. Kerakli kutubxonalarni o'rnatish:
 Terminal yoki buyruqlar satrida loyiha papkasiga kiring va quyidagilarni o'rnating:
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Sozlamalarni kiritish (.env):
@@ -26,6 +26,12 @@ Loyihadagi `.env` faylini istalgan matn muharririda oching va quyidagi 4 ta mayd
 ```bash
 python main.py
 ```
+
+## ☁️ Render'ga bepul joylash
+
+Loyiha ildizidagi `render.yaml` Render Blueprint sozlamalarini beradi. GitHub repozitoriyni Render'da Blueprint sifatida ulang va so'ralgan `BOT_TOKEN`, `CHANNEL_ID`, `ADMIN_ID` hamda `GEMINI_API_KEY` qiymatlarini kiriting. Render `requirements.txt` orqali paketlarni o'rnatib, `python main.py` buyrug'i bilan bot va HTTP health endpointni ishga tushiradi.
+
+**Free reja cheklovlari:** Render 15 daqiqa davomida kiruvchi HTTP/WebSocket trafigi bo'lmasa bepul web service'ni uxlatadi. Telegram polling bunga to'sqinlik qilmaydi; uxlagan paytda bot va rejalashtirilgan postlar ishlamaydi. Bundan tashqari, bepul servisning lokal fayllari, jumladan SQLite bazasi, uxlaganda, qayta ishga tushganda yoki deploy bo'lganda yo'qolishi mumkin. Shu sababli bepul rejim sinov uchun mos, lekin uzluksiz va ma'lumotlari saqlanadigan avtopost uchun kafolat bermaydi.
 
 ---
 
